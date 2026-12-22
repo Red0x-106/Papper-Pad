@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width">
+
+        <title>Papper Pad</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+
+    <body>
+        <header class="top-bar">
+            <div class="logo">
+                <h1>Papper Pad</h1>
+                <p>A simple place to write.</p>
+            </div>
+
+            <div class="file-options">
+                <input 
+                type="text"
+                id="documentName"
+                value="Untitled document"
+                aria-label="Document Name">
+
+                <button id="newDocument">New Document</button>
+                <button id="DownloadTxt">Download .txt</button>
+            </div>
+        </header>
+
+        <main class="main container">
+
+            <section class="toolbar">
+
+                <div class="tool-group">
+                    <button id="undoBtn" title="Undo">Undo</button>
+                    <buttton id="redoBtn" title="Redo">Redo</buttton>
+                </div>
+
+                <div class="tool-group">
+                    <select id="fontFamily" aria-label="Font Family">
+                        <option value="Arial">Arial</option>
+                        <option value="Georgia">Georgia</option>
+                        <optioon value="Times New Roman">Times New Roman</optioon>
+                        <option value="Verdana">Verdana</option>
+                        <option value="Courier New">Courier New</option>
+                    </select>
+
+                    <select id="fontSize" aria-label="Font size">
+                        <option value="12">12</option>
+                        <option value="14" selected>14</option>
+                        <option value="16">16</option>
+                        <option value="18">18</option>
+                        <option value="20">20</option>
+                        <option value="24">24</option>
+                        <option value="28">28</option>
+                        <option value="32">32</option>
+                        <option value="36">36</option>
+                        <option value="48">48</option>
+                    </select>
+                </div>
+
+                <div class="tool-group">
+                    <button data-format="bold" title="Bold"><b>B</b></button>
+                    <button data-format="italic" title="Italic"><i>I</i></button>
+                    <button data-format="underline" title="Underline"><u>U</u></button>
+                    <button data-format="strikeThrough" title="Strikethrough"><s>S</s></button>
+                </div>
+
+                <div class="tool-group">
+                    <label for="textColor">Text</label>
+                    <input type="color" id="textColor" value="#222222" title="Text Color">
+
+                    <label for="highlightColor">Highlight</label>
+                    <input type="color" id="highlightColor" value="#ffff00" title="Highlight color">
+                </div>
+
+                <div class="tool-group">
+                    <button data-format="justifyLeft" title="Align Left">Left</button>
+                    <button data-format="justifyCenter" title="Align Center">Center</button>
+                    <button data-format="justifyRight" title="Align Right">Right</button>
+                    <button data-format="justifyFull" title="Justify">Justify</button>
+                </div>
+
+                <div class="tool-group">
+                    <button data-format="insertUnorderedList" title="Bulleted list">• List</button>
+                    <button data-format="insertOrderedList" title="Numbered list">1. List</button>
+                </div>
+
+                <div class="tool-group">
+                    <button id="insertPageBreak">Page Break</button>
+                </div>
+
+                <div class="tool-group">
+                    <button id="findBtn">Find / Replace</button>
+                    <button id="PastePlainBtn">Paste as plain text</button>
+                </div>
+            </section>
+
+
+            <section class="find-panel" id="findPanel" hidden>
+
+                <div class="find-row">
+                    <input type="text" id="findText" placeholder="Find Text">
+                    <input type="text" id="replaceText" placeholder="Replace with">
+
+                    <button id="findNextBtn">Find next</button>
+                    <button id="replaceBtm">Replace</button>
+                    <button id="replaceAllBtn">Replace All</button>
+                    <button id="closeFindBtn">Close</button>
+                </div>
+            </section>
+
+
+            <section class="document-area">
+
+                <div class="document-page">
+
+                    <div
+                    id="editor"
+                    class="editor"
+                    contenteditable="true"
+                    role="textbox"
+                    aria-label="Document editor"
+                    aria-multiline="true"
+                    spellcheck="true">
+                <p><br></p>
+            </div>
+                </div>
+            </section>
+
+            <section class="image-panel" id="imagePanel" hidden>
+                <h2>Edit image</h2>
+
+                <div class="image-preview">
+                    <canvas id="imageCnavas" width="800" height="600"></canvas>
+                </div>
+
+                <div class="image-size">
+                    <label for="imageWidth">Width</label>
+                    <input type="number" id="imageWidth" min="1">
+
+                    <label for="imageHeight">Height</label>
+                    <input type="number" id="imageHeight" min="1">
+
+                    <label>
+                        <input type="checkbox" id="keepRatio" checked>
+                        Keep proportions
+                    </label>
+                </div>
+
+                <div class="image-actions">
+                    <button id="applyImageBtn">Save changes</button>
+                    <button id="canselImageBtn">Cancel</button>
+                </div>
+            </section>
+
+            <footer class="status-bar">
+
+                <div class="document-stats">
+                    <span>Words: <strong id="wordCount">0</strong></span>
+                    <span>Characters: <strong id="characterCount">0</strong></span>
+                </div>
+
+                <siv class="save-status" id="saveStatus">
+                    Ready
+                </siv>
+            </footer>
+        </main>
+    </body>
+</html>
