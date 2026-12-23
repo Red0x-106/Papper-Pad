@@ -1,0 +1,520 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #000;
+    color: #222;
+}
+
+
+
+.top-bar {
+    width: 100%;
+    min-height: 72px;
+    padding: 10px 18px;
+    background: #fff;
+    border-bottom: 1px solid #d3d3d3;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.logo h1 {
+    font-size: 24px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.logo p {
+    font-size: 13px;
+    color: #777;
+    white-space: nowrap;
+}
+
+.file-options {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.file-options input {
+    width: 200px;
+    height: 34px;
+    padding: 7px 9px;
+    border: 1px solid #cfcfcf;
+    background: #fff;
+    font-size: 14px;
+    color: #222;
+}
+
+.file-options input:focus {
+    outline: none;
+    border-color: #222;
+}
+
+button,
+input,
+select {
+    font-family: inherit;
+}
+
+button {
+    min-height: 32px;
+    padding: 6px 10px;
+    border: 1px solid #cfcfcf;
+    background: #fff;
+    color: #222;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+button:hover {
+    background: #f3f3f3;
+}
+
+button:active {
+    background: #e8e8e8;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid #111;
+    outline-offset: 1px;
+}
+
+.toolbar {
+    width: 100%;
+    min-height: 54px;
+    padding: 8px 12px;
+    background: #fff;
+    border-bottom: 1px solid #d3d3d3;
+
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+}
+
+.toolbar::-webkit-scrollbar {
+    height: 7px;
+}
+
+.toolbar::-webkit-scrollbar-track {
+    background: #fff;
+}
+
+.toolbar::-webkit-scrollbar-thumb {
+    background: #aaa;
+}
+
+.tool-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding-right: 9px;
+    margin-right: 1px;
+    border-right: 1px solid #e1e1e1;
+    flex-shrink: 0;
+}
+
+.tool-group:last-child {
+    border-right: none;
+}
+
+.tool-group select {
+    height: 32px;
+    padding: 0 8px;
+    border: 1px solid #cfcfcf;
+    background: #fff;
+    color: #222;
+    font-size: 13px;
+}
+
+#fontFamily {
+    width: 145px;
+}
+
+#fontSize {
+    width: 65px;
+}
+
+.tool-group label {
+    margin-left: 3px;
+    color: #666;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.tool-group input[type="color"] {
+    width: 34px;
+    height: 28px;
+    padding: 2px;
+    border: 1px solid #cfcfcf;
+    background: #fff;
+    cursor: pointer;
+}
+
+.tool-group button[data-format] {
+    min-width: 34px;
+}
+
+
+.find-panel {
+    width: 100%;
+    padding: 8px 12px;
+    background: #fff;
+    border-bottom: 1px solid #d3d3d3;
+}
+
+.find-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    overflow-x: auto;
+}
+
+.find-row input {
+    width: 190px;
+    height: 32px;
+    padding: 6px 8px;
+    border: 1px solid #cfcfcf;
+    background: #fff;
+    font-size: 13px;
+    flex-shrink: 0;
+}
+
+.find-row button {
+    flex-shrink: 0;
+}
+
+.document-area {
+    width: 100%;
+    min-height: calc(100vh - 160px);
+    padding: 32px 18px 50px;
+    background: #000;
+    overflow-x: auto;
+}
+
+
+.document-page {
+    width: 780px;
+    max-width: 100%;
+    min-height: 1000px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid #d0d0d0;
+    box-shadow: 0 2px 8px rgba(255, 255, 255, 0.08);
+}
+
+.editor {
+    width: 100%;
+    min-height: 998px;
+    padding: 62px 64px;
+    background: #fff;
+    color: #222;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    outline: none;
+    overflow-wrap: break-word;
+}
+
+.editor p {
+    margin-bottom: 10px;
+}
+
+.editor h1,
+.editor h2,
+.editor h3,
+.editor h4 {
+    margin-top: 18px;
+    margin-bottom: 10px;
+}
+
+.editor ul,
+.editor ol {
+    margin-bottom: 10px;
+    padding-left: 28px;
+}
+
+.editor li {
+    margin-bottom: 4px;
+}
+
+.editor img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 12px 0;
+    cursor: pointer;
+}
+
+.editor img.selected-image {
+    outline: 2px solid #111;
+    outline-offset: 2px;
+}
+
+
+.page-break {
+    width: 100%;
+    height: 1px;
+    margin: 50px 0;
+    border-top: 2px dashed #999;
+    position: relative;
+}
+
+.page-break::after {
+    content: "Page break";
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0 8px;
+    background: #fff;
+    color: #888;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.image-panel {
+    position: fixed;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(900px, calc(100% - 30px));
+    max-height: calc(100vh - 100px);
+    padding: 16px;
+    background: #fff;
+    border: 1px solid #cfcfcf;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+    z-index: 20;
+    overflow-y: auto;
+}
+
+.image-panel h2 {
+    margin-bottom: 14px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.image-preview {
+    width: 100%;
+    min-height: 300px;
+    max-height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    border: 1px solid #cfcfcf;
+    overflow: auto;
+}
+
+#imageCanvas {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.image-controls {
+    margin-top: 14px;
+}
+
+.image-size {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.image-size label {
+    font-size: 13px;
+    color: #444;
+}
+
+.image-size input[type="number"] {
+    width: 90px;
+    height: 31px;
+    padding: 5px 7px;
+    border: 1px solid #cfcfcf;
+    background: #fff;
+}
+
+.image-size input[type="checkbox"] {
+    margin-right: 4px;
+}
+
+.crop-options,
+.image-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 12px;
+}
+
+
+.status-bar {
+    width: 100%;
+    min-height: 34px;
+    padding: 5px 14px;
+    background: #fff;
+    border-top: 1px solid #d3d3d3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #666;
+    font-size: 12px;
+}
+
+.document-stats {
+    display: flex;
+    gap: 18px;
+}
+
+.document-stats strong {
+    color: #222;
+    font-weight: 500;
+}
+
+.save-status {
+    color: #666;
+}
+
+
+[hidden] {
+    display: none !important;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #666;
+    border: 2px solid #000;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #888;
+}
+
+@media (max-width: 900px) {
+    .top-bar {
+        padding: 10px 12px;
+    }
+
+    .logo p {
+        display: none;
+    }
+
+    .file-options input {
+        width: 170px;
+    }
+
+    .document-area {
+        padding: 25px 12px 35px;
+    }
+
+    .document-page {
+        width: 100%;
+        min-height: 900px;
+    }
+
+    .editor {
+        min-height: 898px;
+        padding: 45px;
+    }
+}
+
+@media (max-width: 600px) {
+    .top-bar {
+        min-height: auto;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .logo {
+        justify-content: space-between;
+    }
+
+    .file-options {
+        width: 100%;
+    }
+
+    .file-options input {
+        flex: 1;
+        min-width: 0;
+        width: auto;
+    }
+
+    .toolbar {
+        padding: 7px;
+    }
+
+    .document-area {
+        padding: 10px 5px 25px;
+    }
+
+    .document-page {
+        width: 100%;
+        border-left: none;
+        border-right: none;
+        box-shadow: none;
+    }
+
+    .editor {
+        min-height: 850px;
+        padding: 30px 22px;
+    }
+
+    .status-bar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .document-stats {
+        gap: 10px;
+    }
+
+    .image-panel {
+        top: 10px;
+        width: calc(100% - 20px);
+        max-height: calc(100vh - 20px);
+    }
+
+    .image-size {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
